@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>click-test-initial</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: start center;
+      background:
+        radial-gradient(circle at top, #fef3c7, #fde68a 28%, #f8fafc 72%),
+        linear-gradient(180deg, #fff7ed, #f8fafc);
+    }
+
+    main {
+      width: min(860px, calc(100vw - 48px));
+      margin-top: 32px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: 28px;
+    }
+
+    p {
+      margin: 0 0 20px;
+      color: #334155;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    button {
+      width: 100%;
+      min-height: 360px;
+      border: 0;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #0f172a, #1d4ed8);
+      color: #eff6ff;
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.995);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Chrome Tool Click Test</h1>
+    <p>Click the large panel below. The document title will change to confirm the click landed.</p>
+    <button id="target" type="button">CLICK TARGET</button>
+  </main>
+  <script>
+    document.body.addEventListener('click', () => {
+      if (document.title === 'click-test-initial') {
+        document.title = 'click-test-body-clicked';
+      }
+    });
+
+    const button = document.getElementById('target');
+    button.addEventListener('click', () => {
+      document.title = 'click-test-passed';
+      button.textContent = 'CLICKED';
+      button.style.background = 'linear-gradient(135deg, #14532d, #22c55e)';
+    });
+  </script>
+</body>
+</html>

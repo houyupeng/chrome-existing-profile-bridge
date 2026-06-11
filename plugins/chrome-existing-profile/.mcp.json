@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "chrome-existing-profile": {
+      "command": "node",
+      "args": [
+        "./server.cjs"
+      ]
+    }
+  }
+}

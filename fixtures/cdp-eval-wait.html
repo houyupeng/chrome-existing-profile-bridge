@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cdp-fixture-initial</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", sans-serif;
+      --bg-a: #fff7ed;
+      --bg-b: #dbeafe;
+      --panel: rgba(255, 255, 255, 0.84);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-2: #16a34a;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at top, var(--bg-b), transparent 42%),
+        radial-gradient(circle at bottom right, #fde68a, transparent 32%),
+        linear-gradient(180deg, var(--bg-a), #f8fafc 72%);
+      color: var(--text);
+    }
+
+    main {
+      width: min(860px, calc(100vw - 48px));
+      padding: 28px;
+      border-radius: 28px;
+      background: var(--panel);
+      box-shadow: 0 24px 80px rgba(15, 23, 42, 0.16);
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 30px;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .status {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    code {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+    }
+
+    #delayed-selector {
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #0f172a, #1d4ed8);
+      color: #eff6ff;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .hint {
+      margin-top: 16px;
+      font-size: 14px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="status">CDP fixture ready: <code id="state-label">booting</code></div>
+    <h1>Chrome Tool CDP Fixture</h1>
+    <p>
+      The initial title and state are readable right away.
+      A delayed selector appears later so agents can verify polling with <code>wait-selector</code>.
+    </p>
+    <p class="hint">
+      Suggested checks: <code>document.title</code>, <code>window.__fixtureState</code>, and <code>#delayed-selector</code>.
+    </p>
+  </main>
+  <script>
+    window.__fixtureState = 'booting';
+
+    setTimeout(() => {
+      window.__fixtureState = 'ready';
+      document.title = 'cdp-fixture-ready';
+      document.getElementById('state-label').textContent = 'ready';
+    }, 900);
+
+    setTimeout(() => {
+      const delayed = document.createElement('div');
+      delayed.id = 'delayed-selector';
+      delayed.textContent = 'delayed selector inserted';
+      document.querySelector('main').appendChild(delayed);
+    }, 1800);
+  </script>
+</body>
+</html>

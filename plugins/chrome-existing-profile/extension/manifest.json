@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Chrome Existing Profile Bridge",
+  "version": "0.1.0",
+  "description": "Bridge an already-open everyday Chrome profile to the local Codex plugin server.",
+  "permissions": [
+    "tabs",
+    "debugger",
+    "alarms",
+    "storage",
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "service_worker.js"
+  },
+  "minimum_chrome_version": "116"
+}

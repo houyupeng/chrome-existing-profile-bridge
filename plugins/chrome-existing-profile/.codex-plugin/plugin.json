@@ -1,0 +1,42 @@
+{
+  "name": "chrome-existing-profile",
+  "version": "0.1.0",
+  "description": "Use an already-open everyday Chrome profile from Codex without creating a fresh user-data-dir.",
+  "author": {
+    "name": "Project maintainers"
+  },
+  "homepage": "https://github.com/houyupeng/chrome-existing-profile-bridge",
+  "repository": "https://github.com/houyupeng/chrome-existing-profile-bridge",
+  "keywords": [
+    "chrome",
+    "browser",
+    "existing-profile",
+    "automation",
+    "cookies",
+    "extension"
+  ],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Chrome Existing Profile",
+    "shortDescription": "Operate the Chrome profile you already use every day, including current cookies and extensions.",
+    "longDescription": "Chrome Existing Profile combines the repo's window-level Chrome CLI with a small Chrome extension bridge so Codex can inspect tabs and run page-level checks in an already-open everyday Chrome profile without launching a fresh automation profile.",
+    "developerName": "Project maintainers",
+    "category": "Coding",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/houyupeng/chrome-existing-profile-bridge",
+    "privacyPolicyURL": "https://github.com/houyupeng/chrome-existing-profile-bridge/blob/main/SECURITY.md",
+    "termsOfServiceURL": "https://github.com/houyupeng/chrome-existing-profile-bridge/blob/main/README.md",
+    "defaultPrompt": [
+      "Use my existing Chrome profile instead of creating a new one.",
+      "Inspect an already-open Chrome tab that still has my cookies and extensions.",
+      "Run DOM checks in the Chrome session I already use every day.",
+      "Save the full HTML of the current tab to a temp file for local analysis.",
+      "Capture a snapshot directory for the current tab with HTML, metadata, and a screenshot."
+    ],
+    "brandColor": "#1F2937"
+  }
+}

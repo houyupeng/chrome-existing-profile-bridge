@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>input-fixture-initial</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", sans-serif;
+      --paper: rgba(255, 255, 255, 0.9);
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, #dbeafe, transparent 35%),
+        radial-gradient(circle at bottom right, #fde68a, transparent 28%),
+        linear-gradient(180deg, #fff7ed, #f8fafc 76%);
+      color: var(--ink);
+    }
+
+    main {
+      width: min(920px, calc(100vw - 48px));
+      margin: 28px auto 48px;
+      padding: 28px;
+      border-radius: 28px;
+      background: var(--paper);
+      box-shadow: 0 24px 80px rgba(15, 23, 42, 0.14);
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 30px;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 10px;
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      min-height: 60px;
+      padding: 12px 18px;
+      border: 2px solid rgba(37, 99, 235, 0.24);
+      border-radius: 18px;
+      font-size: 22px;
+      box-sizing: border-box;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .card {
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(15, 23, 42, 0.06);
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .card span {
+      font-size: 20px;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    #scroll-box {
+      margin-top: 26px;
+      height: 320px;
+      overflow: auto;
+      border-radius: 24px;
+      border: 2px solid rgba(37, 99, 235, 0.2);
+      background:
+        linear-gradient(180deg, rgba(15, 23, 42, 0.04), rgba(15, 23, 42, 0)),
+        white;
+    }
+
+    .spacer {
+      height: 1200px;
+      padding: 20px;
+      background:
+        repeating-linear-gradient(
+          180deg,
+          rgba(37, 99, 235, 0.12),
+          rgba(37, 99, 235, 0.12) 28px,
+          rgba(15, 23, 42, 0.04) 28px,
+          rgba(15, 23, 42, 0.04) 56px
+        );
+    }
+
+    .spacer strong {
+      display: inline-block;
+      margin: 10px 0;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #eff6ff;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Chrome Tool Input Fixture</h1>
+    <p>
+      The text box is auto-focused on load. The cards below mirror the latest text, key, and wheel state so
+      `eval` can verify `type`, `key`, and `scroll` without relying on screenshots alone.
+    </p>
+
+    <label for="text-input">Auto-focused text target</label>
+    <input id="text-input" type="text" autocomplete="off" spellcheck="false" autofocus placeholder="Type here via chrome-tool type">
+
+    <div class="status-grid">
+      <div class="card">
+        <strong>Typed Value</strong>
+        <span id="typed-value">""</span>
+      </div>
+      <div class="card">
+        <strong>Last Key</strong>
+        <span id="last-key">none</span>
+      </div>
+      <div class="card">
+        <strong>Wheel Count</strong>
+        <span id="wheel-count">0</span>
+      </div>
+      <div class="card">
+        <strong>Scroll Top</strong>
+        <span id="scroll-top">0</span>
+      </div>
+    </div>
+
+    <div id="scroll-box">
+      <div class="spacer">
+        <strong>Scroll inside this panel</strong>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const input = document.getElementById('text-input');
+    const typedValue = document.getElementById('typed-value');
+    const lastKey = document.getElementById('last-key');
+    const wheelCount = document.getElementById('wheel-count');
+    const scrollTopLabel = document.getElementById('scroll-top');
+    const scrollBox = document.getElementById('scroll-box');
+
+    window.__inputFixture = {
+      typedValue: '',
+      lastKey: '',
+      wheelCount: 0,
+      lastDeltaY: 0,
+      scrollTop: 0,
+      activeElementId: '',
+      ready: false
+    };
+
+    function syncState() {
+      window.__inputFixture.typedValue = input.value;
+      window.__inputFixture.scrollTop = scrollBox.scrollTop;
+      window.__inputFixture.activeElementId = document.activeElement ? document.activeElement.id : '';
+      typedValue.textContent = JSON.stringify(input.value);
+      wheelCount.textContent = String(window.__inputFixture.wheelCount);
+      scrollTopLabel.textContent = String(window.__inputFixture.scrollTop);
+      if (input.value.length > 0) {
+        document.title = 'input-fixture-typed';
+      }
+    }
+
+    function describeKey(event) {
+      const parts = [];
+      if (event.ctrlKey) parts.push('Ctrl');
+      if (event.shiftKey) parts.push('Shift');
+      if (event.altKey) parts.push('Alt');
+      if (event.metaKey) parts.push('Win');
+      const key = event.key.length === 1 ? event.key.toUpperCase() : event.key;
+      parts.push(key);
+      return parts.join('+');
+    }
+
+    input.addEventListener('input', syncState);
+    input.addEventListener('focus', syncState);
+
+    document.addEventListener('keydown', (event) => {
+      window.__inputFixture.lastKey = describeKey(event);
+      lastKey.textContent = window.__inputFixture.lastKey;
+    }, true);
+
+    scrollBox.addEventListener('wheel', (event) => {
+      window.__inputFixture.wheelCount += 1;
+      window.__inputFixture.lastDeltaY = event.deltaY;
+      wheelCount.textContent = String(window.__inputFixture.wheelCount);
+      setTimeout(syncState, 0);
+    }, { passive: true });
+
+    scrollBox.addEventListener('scroll', syncState);
+
+    window.addEventListener('load', () => {
+      input.focus();
+      window.__inputFixture.ready = true;
+      syncState();
+    });
+  </script>
+</body>
+</html>
